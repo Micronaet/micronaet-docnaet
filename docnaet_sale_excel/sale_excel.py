@@ -48,9 +48,9 @@ class ResPartner(orm.Model):
 
     _inherit = 'res.partner'
 
-    # -------------------------------------------------------------------------
+    # ------------------------------------------------------------------------------------------------------------------
     # Import procedure:
-    # -------------------------------------------------------------------------
+    # ------------------------------------------------------------------------------------------------------------------
     def import_account_agent_reference(self, cr, uid, fullname, context=None):
         """ Import Agent reference
         """
@@ -93,9 +93,9 @@ class ResPartner(orm.Model):
                 _logger.warning('%s. Jump line: partner not found' % i)
                 continue
 
-            # -----------------------------------------------------------------
+            # ----------------------------------------------------------------------------------------------------------
             # SQL agent_id part:
-            # -----------------------------------------------------------------
+            # ----------------------------------------------------------------------------------------------------------
             agent_id = False
             if agent_code in agent_cache:
                 agent_id = agent_cache[agent_code]
@@ -108,12 +108,12 @@ class ResPartner(orm.Model):
                     agent_cache[agent_code] = agent_id
 
             self.write(cr, uid, partner_ids, {
-                'account_reference1_code': agent_code,
-                'account_reference1_name': agent_name,
+                'account_reference1_code': responsible_code,  # agent_code,
+                'account_reference1_name': responsible_name,  # agent_name,
                 'account_reference2_code': commercial_code,
                 'account_reference2_name': commercial_name,
-                'account_reference3_code': responsible_code,
-                'account_reference3_name': responsible_name,
+                'account_reference3_code': agent_code,   # responsible_code,
+                'account_reference3_name': agent_name,   # responsible_name,
 
                 # SQL mx_agent_id part:
                 'agent_id': agent_id,
