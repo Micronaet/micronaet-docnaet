@@ -15,7 +15,7 @@ Installazione:
 
 - Lanciare dal repo: 
   C:\Micronaet\git\micronaet-docnaet\docnaet\agent\Flask\batch\install.bat 
-  (installa dipendenze, crea la cartella di lavoro)
+  (installa dipendenze, crea la cartella di lavoro, lanciare 2 volte!)
 
 - Il programma viene lanciato per creare il file di configurazione, modificarlo:
   c:\Micronaet\git\Docnaet\Flask\Dati\openerp.cfg

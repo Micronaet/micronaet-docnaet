@@ -123,12 +123,12 @@ class ResPartner(orm.Model):
         return True
 
     _columns = {
-        'account_reference1_code': fields.char('Codice Agente', size=9),
-        'account_reference1_name': fields.char('Nome Agente', size=40),
-        'account_reference2_code': fields.char('Codice Commerciale', size=9),
+        'account_reference1_code': fields.char('Codice Responsabile', size=9),  # Ex. Agente
+        'account_reference1_name': fields.char('Nome Responsabile', size=40),
+        'account_reference2_code': fields.char('Codice Commerciale', size=9),  # Ex. Commerciale
         'account_reference2_name': fields.char('Nome Commerciale', size=40),
-        'account_reference3_code': fields.char('Codice Responsabile', size=9),
-        'account_reference3_name': fields.char('Nome Responsabile', size=40),
+        'account_reference3_code': fields.char('Codice Agente', size=9),  # Ex. Responsabile
+        'account_reference3_name': fields.char('Nome Agente', size=40),
         }
 
 
