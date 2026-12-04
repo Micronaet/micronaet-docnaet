@@ -108,12 +108,12 @@ class ResPartner(orm.Model):
                     agent_cache[agent_code] = agent_id
 
             self.write(cr, uid, partner_ids, {
-                'account_reference1_code': responsible_code,  # agent_code,
-                'account_reference1_name': responsible_name,  # agent_name,
+                'account_reference1_code': agent_code,  # agent_code,
+                'account_reference1_name': agent_name,  # agent_name,
                 'account_reference2_code': commercial_code,
                 'account_reference2_name': commercial_name,
-                'account_reference3_code': agent_code,   # responsible_code,
-                'account_reference3_name': agent_name,   # responsible_name,
+                'account_reference3_code': responsible_code,   # responsible_code,
+                'account_reference3_name': responsible_name,   # responsible_name,
 
                 # SQL mx_agent_id part:
                 'agent_id': agent_id,
