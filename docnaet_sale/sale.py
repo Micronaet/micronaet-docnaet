@@ -105,7 +105,10 @@ class DocnaetDocument(orm.Model):
             cr, uid, 'sapnaet', 'sale_order_for_delivery_operation_deadline_view_tree')[1]
 
         if not order_ids:  # No order
-            raise
+            raise osv.except_osv(
+                _('Attenzione:'),
+                _('Ordini non presenti, non possibile aprire elenco!'),
+            )
         elif len(order_ids) == 1:  # Single order
             return {
                 'type': 'ir.actions.act_window',
